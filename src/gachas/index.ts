@@ -75,6 +75,7 @@ import 蹦級轉蛋 from './蹦級轉蛋.json';
 import gacha202609_1 from './2026 9月轉蛋Ⅰ.json';
 import gacha202609_2 from './2026 9月轉蛋Ⅱ.json';
 import gacha202610_1 from './2026_10月轉蛋.json';
+import _24週年禮包 from './24週年禮包.json';
 
 const gachas: Gacha[] = [
   雪季轉蛋,
@@ -152,7 +153,8 @@ const gachas: Gacha[] = [
   蹦級轉蛋,
   gacha202609_1,
   gacha202609_2,
-  gacha202610_1
+  gacha202610_1,
+  _24週年禮包
 ];
 
 export default gachas;
