@@ -54,11 +54,16 @@ describe('gachas config', () => {
   });
 
   // gacha items 中的 rate 總和應該是 100
+  // 官方公告的機率四捨五入到小數第三位，總和可能是 99.999 或 100.001，因此容許 ±0.001 的誤差
+  // (draw 以實際總和計算，不受影響)
   test('gacha items rate sum is 100', () => {
     gachas.forEach((gachaItem) => {
       let totalRate = 0;
       gachaItem.items.forEach((item) => (totalRate += item.rate));
-      expect(totalRate.toFixed(4)).toBe('100.0000');
+      expect(
+        Math.abs(totalRate - 100),
+        `${gachaItem.name} rate sum is ${totalRate.toFixed(4)}`
+      ).toBeLessThanOrEqual(0.0011);
     });
   });
 });
